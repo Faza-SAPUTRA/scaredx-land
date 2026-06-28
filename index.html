@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ScaredX is a local computer-vision controller that detects configured color targets and routes movement through supported Arduino HID hardware." />
+    <title>ScaredX — Local vision, hardware routed</title>
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("scaredx-theme");
+          document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="preloader" id="preloader" role="status" aria-live="polite">
+      <div class="boot-shell">
+        <div class="boot-title" id="bootTitle"></div>
+        <div class="boot-log" id="bootLog"></div>
+        <button class="skip-load" id="skipLoad" type="button">[ SKIP ]</button>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="ScaredX home">SCARED<span>X</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="/platform">CONTROLLER</a>
+        <a href="/integrations">CONNECTIONS</a>
+        <a href="/compliance">CONTROLS</a>
+        <a href="/contact">SUPPORT</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+          <span class="mono" aria-hidden="true">D/L</span><i aria-hidden="true"><b></b></i>
+        </button>
+        <a class="header-cta" href="/contact">REQUEST ACCESS</a>
+        <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="gameplay-background gameplay-background-hero" data-gameplay-background="hero" aria-hidden="true">
+          <video class="gameplay-video" autoplay muted loop playsinline preload="none" poster="/src/assets/gameplay-poster.jpg" tabindex="-1"></video>
+          <span class="gameplay-overlay"></span>
+        </div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-content wrap">
+          <p class="eyebrow hero-reveal">LOCAL VISION, HARDWARE ROUTED</p>
+          <h1 id="hero-title" aria-label="Find the target, route every move">
+            <span class="headline-line"><span>FIND THE <br class="mobile-break" /><em class="hero-highlight">TARGET<i aria-hidden="true"></i></em></span></span>
+            <span class="headline-line"><span>ROUTE EVERY <br class="mobile-break" />MOVE</span></span>
+          </h1>
+          <div class="hero-foot hero-reveal">
+            <p>Local computer vision detects configured color targets and routes movement through supported Arduino HID hardware.</p>
+            <div class="button-row">
+              <a class="button button-primary scramble" href="#pricing" data-label="VIEW ACCESS PLANS">VIEW ACCESS PLANS</a>
+              <a class="button button-ghost" href="#platform">TRACE THE PIPELINE</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-coordinate mono" aria-hidden="true">{CAPTURE:TARGET:REGION_01}</div>
+        <div class="scroll-cue mono" aria-hidden="true"><span>SCROLL TO TRACE</span><i></i></div>
+        <div class="scan-ticker" aria-label="Live controller activity">
+          <div class="ticker-track">
+            <span>CAPTURE REGION — ACTIVE&nbsp;&nbsp;✓</span><span>COLOR PROFILE — PURPLE</span><span>SMOOTHING MODE — V2</span><span>HID OUTPUT — CONNECTED</span><span>ACTIVE PROFILE — DEFAULT</span>
+            <span>CAPTURE REGION — ACTIVE&nbsp;&nbsp;✓</span><span>COLOR PROFILE — PURPLE</span><span>SMOOTHING MODE — V2</span><span>HID OUTPUT — CONNECTED</span><span>ACTIVE PROFILE — DEFAULT</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="attack-section" id="platform" aria-labelledby="attack-title">
+        <div class="attack-sticky wrap">
+          <div class="section-intro attack-intro">
+            <p class="section-index mono">/01</p>
+            <div>
+              <p class="eyebrow">LOCAL CONTROL PIPELINE</p>
+              <h2 id="attack-title">EXECUTION<br />PATH</h2>
+              <p>Targeted screen capture becomes filtered coordinates and hardware-routed HID output.</p>
+            </div>
+          </div>
+          <div class="attack-visual" aria-label="Animated control path from targeted screen capture to Arduino HID output">
+            <svg viewBox="0 0 1000 410" role="img" aria-labelledby="graphTitle graphDesc">
+              <title id="graphTitle">ScaredX control path</title>
+              <desc id="graphDesc">A targeted capture region leads through color-profile matching and coordinate smoothing to Arduino HID output.</desc>
+              <defs>
+                <filter id="softGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path class="attack-line line-one" d="M165 225 C290 130 360 130 475 205" />
+              <path class="attack-line line-two" d="M485 205 C605 285 700 280 820 160" />
+              <g class="attack-node node-one" transform="translate(150 235)"><circle r="6"/><circle class="pulse" r="18"/><text x="-70" y="45">CAPTURE INPUT — TARGET REGION</text></g>
+              <g class="attack-node node-two" transform="translate(480 205)"><circle r="6"/><circle class="pulse" r="18"/><text x="-130" y="52">VISION MATCH — COLOR PROFILE</text></g>
+              <g class="attack-node node-three" transform="translate(825 155)"><circle r="6"/><circle class="pulse" r="18"/><text x="-142" y="-30">HARDWARE OUTPUT — ARDUINO HID</text></g>
+              <g class="resolved-mark" transform="translate(825 155)"><circle r="34"/><path d="M-13 0 L-3 11 L17 -14"/></g>
+            </svg>
+            <div class="attack-result mono"><span>SCAREDX ROUTED THIS MOVE</span> <strong>LOCALLY</strong></div>
+            <div class="attack-stage mono"><span>STAGE 01 / 04</span><strong>CAPTURE INPUT</strong></div>
+          </div>
+          <div class="attack-steps" aria-label="Attack-path stages">
+            <button class="active" type="button" data-step="0"><span class="mono">01</span><strong>CAPTURE</strong></button>
+            <button type="button" data-step="1"><span class="mono">02</span><strong>DETECT</strong></button>
+            <button type="button" data-step="2"><span class="mono">03</span><strong>SMOOTH</strong></button>
+            <button type="button" data-step="3"><span class="mono">04</span><strong>ROUTE</strong></button>
+          </div>
+          <div class="attack-progress" aria-hidden="true"><i></i><span class="mono">TRACE 01—04</span></div>
+        </div>
+      </section>
+
+      <section class="capabilities section wrap" id="capabilities" aria-labelledby="cap-title">
+        <div class="section-heading">
+          <div><p class="section-index mono">/02</p><p class="eyebrow">CONTROL SURFACE</p></div>
+          <h2 id="cap-title">CORE <span class="title-outline">CONTROLS</span></h2>
+          <p>One local interface for capture, detection, movement, profiles, and hardware state.</p>
+        </div>
+        <div class="capability-layout">
+          <div class="terminal-panel" aria-label="Live controller terminal">
+            <div class="terminal-bar"><span>● ● ●</span><b>CONTROLLER_SESSION_01</b><em>LIVE</em></div>
+            <div class="terminal-lines" id="terminalLines">
+              <p><i>01</i> [CAPTURE] region 320x320 centered...</p>
+              <p><i>02</i> [DETECT] color profile PURPLE</p>
+              <p><i>03</i> [SMOOTH] mode v2 / filter active...</p>
+              <p><i>04</i> [ROUTE] Arduino HID connected</p>
+              <p><i>05</i> [PROFILE] Default settings active</p>
+              <p class="cursor"><i>06</i> _</p>
+            </div>
+            <div class="terminal-meta mono"><span>RUNTIME READY</span><span>CAPTURE ACTIVE</span><span>OUTPUT HID</span></div>
+          </div>
+          <div class="capability-list">
+            <article><span class="mono">CTL_001</span><h3>TARGETED SCREEN CAPTURE</h3><p>Capture only the configured region around the display center to keep local processing focused.</p></article>
+            <article><span class="mono">CTL_002</span><h3>COLOR PROFILE DETECTION</h3><p>Use built-in purple, yellow, red, and custom HSV ranges to isolate configured target outlines.</p></article>
+            <article><span class="mono">CTL_003</span><h3>AIM MOVEMENT CONTROLS</h3><p>Configure hold or toggle activation, horizontal and vertical speed, target location, and smoothing.</p></article>
+            <article><span class="mono">CTL_004</span><h3>TRIGGER TIMING CONTROLS</h3><p>Set target-window thresholds plus independent delay-before and delay-after click timing.</p></article>
+            <article><span class="mono">CTL_005</span><h3>HARDWARE HID OUTPUT</h3><p>Route movement and click commands through supported Arduino firmware instead of virtual OS input.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof section" aria-labelledby="proof-title">
+        <div class="wrap">
+          <p class="sr-only" id="proof-title">Operational proof</p>
+          <div class="metrics">
+            <div><strong class="metric mono" data-value="14200" data-suffix="+">0</strong><span>VULNERABILITIES FOUND THIS MONTH</span></div>
+            <div><strong class="metric mono" data-value="6" data-prefix="< " data-suffix=" MIN">0</strong><span>AVERAGE TIME-TO-DETECT</span></div>
+            <div><strong class="metric mono" data-value="0">0</strong><span>POLICY BREACHES FROM FALSE POSITIVES</span></div>
+          </div>
+          <figure class="proof-quote">
+            <div class="report-stamp mono">[OPERATOR_NOTE_07—21]</div>
+            <blockquote>“ScaredX keeps capture, target detection, smoothing, and Arduino HID output visible in one local controller. Tuning a profile no longer means guessing which stage changed.”</blockquote>
+            <figcaption class="mono">— EARLY CONTROLLER OPERATOR, HARDWARE TEST SETUP <span>(SOURCE: INTERNAL PRODUCT EVALUATION)</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pricing section wrap" id="pricing" aria-labelledby="pricing-title">
+        <div class="pricing-head">
+          <div><p class="section-index mono">/03</p><p class="eyebrow">DEPLOYMENT MODELS</p></div>
+          <h2 id="pricing-title">PRICING_<span class="title-outline">MODELS</span></h2>
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button class="active" type="button" data-mode="monthly" aria-pressed="true">MONTHLY</button>
+            <button class="toggle-track" type="button" aria-label="Toggle lifetime billing"><i></i></button>
+            <button type="button" data-mode="lifetime" aria-pressed="false">LIFETIME</button>
+          </div>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div><p class="plan-kicker">STARTER</p><p>For individual security engineers</p></div>
+            <div class="price" data-monthly="49" data-lifetime="499"><span>$</span><strong>49</strong><small>/MO<br />BILLED MONTHLY</small></div>
+            <span class="one-time mono">[ ONE-TIME ]</span>
+            <ul><li>Limited scan targets</li><li>Core scanning engine</li><li>Community support</li></ul>
+            <a class="button button-ghost" href="#final-cta">RUN STARTER</a>
+          </article>
+          <article class="plan featured">
+            <div class="most-deployed mono">MOST DEPLOYED</div>
+            <div><p class="plan-kicker">OPERATOR</p><p>Professional offensive operations</p></div>
+            <div class="price" data-monthly="199" data-lifetime="1990"><span>$</span><strong>199</strong><small>/MO<br />BILLED MONTHLY</small></div>
+            <span class="one-time mono">[ ONE-TIME ]</span>
+            <ul><li>Unlimited targets</li><li>Full attack-chain simulation</li><li>Compliance reports</li><li>Priority support</li><li>API access</li></ul>
+            <a class="button button-primary" href="#final-cta">DEPLOY NOW</a>
+          </article>
+          <article class="plan">
+            <div><p class="plan-kicker">ENTERPRISE</p><p>Custom infrastructure and compliance</p></div>
+            <div class="price contact"><strong>CONTACT_US</strong><small>QUOTE BASIS</small></div>
+            <ul><li>Dedicated infrastructure</li><li>SSO/SAML</li><li>Custom SLAs</li><li>On-premise deployment option</li></ul>
+            <a class="button button-ghost" href="mailto:sales@scaredx.security">TALK TO SALES</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="integrations section wrap" aria-labelledby="integrations-title">
+        <div class="section-heading compact">
+          <div><p class="section-index mono">/04</p><p class="eyebrow">LOCAL CONNECTIONS</p></div>
+          <h2 id="integrations-title">RUN IT <span class="title-outline">WHERE YOU CONTROL</span></h2>
+        </div>
+        <div class="integration-strip">
+          <article><span class="mono">LOCAL_RUNTIME / 01</span><pre><code><b>$</b> python main.py
+controller: 127.0.0.1:8765
+profile: Default
+runtime: ready</code></pre></article>
+          <article><span class="mono">LOOPBACK_API / 02</span><pre><code>GET /api/status
+capture: active
+hid: connected
+smoothing: v2</code></pre></article>
+          <article><span class="mono">FIRMWARE / 03</span><pre><code>[SCAREDX] DEVICE READY
+target: arduino:avr:leonardo
+transport: RawHID
+checksum: verified</code></pre></article>
+        </div>
+      </section>
+
+      <section class="faq section wrap" aria-labelledby="faq-title">
+        <div class="faq-heading"><p class="eyebrow">OPERATOR NOTES</p><h2 id="faq-title">FREQUENT_<span class="title-outline">QUERIES</span></h2></div>
+        <div class="faq-list">
+          <article class="faq-item"><button type="button" aria-expanded="false"><span class="mono">/faq/01</span><strong>Does ScaredX run locally?</strong><i>+</i></button><div class="faq-answer"><p>Yes. The Python runtime, settings, profiles, logs, capture processing, and HID communication stay on the same Windows PC as the local controller.</p></div></article>
+          <article class="faq-item"><button type="button" aria-expanded="false"><span class="mono">/faq/02</span><strong>Which hardware output is supported?</strong><i>+</i></button><div class="faq-answer"><p>The built-in firmware workflow targets Arduino Leonardo hardware and includes RawHID mouse variants. The controller verifies firmware checksums before flashing.</p></div></article>
+          <article class="faq-item"><button type="button" aria-expanded="false"><span class="mono">/faq/03</span><strong>How does target detection work?</strong><i>+</i></button><div class="faq-answer"><p>ScaredX captures a configured region and searches for selected color profiles. Built-in presets cover purple, yellow, red, and antiastra ranges, with custom HSV limits available.</p></div></article>
+          <article class="faq-item"><button type="button" aria-expanded="false"><span class="mono">/faq/04</span><strong>Can the controller open on another device?</strong><i>+</i></button><div class="faq-answer"><p>The dashboard includes mobile access and can use a hosted frontend that connects to the PC's loopback controller. Remote origins must be explicitly allowlisted.</p></div></article>
+          <article class="faq-item"><button type="button" aria-expanded="false"><span class="mono">/faq/05</span><strong>How are settings and profiles stored?</strong><i>+</i></button><div class="faq-answer"><p>Configuration is saved locally in settings.ini. Named profiles can be created, imported, exported, activated, and deleted from the controller interface.</p></div></article>
+        </div>
+      </section>
+
+      <section class="final-cta section" id="final-cta" aria-labelledby="final-title">
+        <div class="gameplay-background gameplay-background-cta" data-gameplay-background="cta" aria-hidden="true">
+          <video class="gameplay-video" autoplay muted loop playsinline preload="none" poster="/src/assets/gameplay-poster.jpg" tabindex="-1"></video>
+          <span class="gameplay-overlay"></span>
+        </div>
+        <div class="wrap final-inner">
+          <p class="eyebrow">THE LOCAL CONTROL PATH IS VISIBLE</p>
+          <h2 id="final-title">CONNECT THE <span class="cta-highlight">CONTROLLER</span><br />CALIBRATE THE OUTPUT.</h2>
+          <a class="button button-primary scramble" href="mailto:ops@scaredx.security" data-label="REQUEST CONTROLLER ACCESS">REQUEST CONTROLLER ACCESS</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section" id="company">
+      <div class="wrap footer-links">
+        <div><span class="mono">PRODUCT</span><a href="/platform">Controller</a><a href="/integrations">Connections</a><a href="/compliance">Operational Controls</a></div>
+        <div><span class="mono">SECURITY</span><a href="mailto:security@scaredx.security">Report a Product Issue</a><a href="mailto:support@scaredx.security">Controller Support</a><a href="mailto:security@scaredx.security?subject=Responsible%20Disclosure">Responsible Disclosure</a></div>
+        <div><span class="mono">COMPANY</span><a href="/contact">Contact the Team</a><a href="/contact">Request Access</a><a href="mailto:sales@scaredx.security">Product Inquiries</a></div>
+        <div><span class="mono">LEGAL</span><a href="mailto:privacy@scaredx.security">Privacy Requests</a><a href="mailto:legal@scaredx.security?subject=Data%20Processing">Data Processing</a><a href="mailto:legal@scaredx.security?subject=Terms%20Inquiry">Terms Inquiries</a></div>
+      </div>
+      <div class="wrap footer-bottom"><span>SCAREDX</span><span class="system-status mono"><i></i> ALL SYSTEMS OPERATIONAL</span></div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

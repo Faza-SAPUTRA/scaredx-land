@@ -1,0 +1,17 @@
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+
+*.bak
+*.log
+.env
+.env.*
+!.env.example
+
+source/logs/
+source/profiles/
+source/firmware/
+
+.DS_Store
+Thumbs.db
